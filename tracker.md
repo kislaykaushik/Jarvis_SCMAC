@@ -85,3 +85,7 @@ Goal: 360° customer digital twin + Agent 1 (Customer Intelligence: scores, 3-mo
 - Verified in Chrome (DOM + screenshots): Command Center, Customer Twin (forecasts), Scenario Lab, JARVIS briefing (3 tool calls). No exceptions.
 - Tests: 22 passed. requirements: + scikit-learn.
 - Known: Chrome screenshot capture intermittently times out on heavy pages (page itself healthy).
+
+## Git (2026-11-29)
+- Own repo initialised in Project_SCMAC (branch main), commit 8b66b17, remote origin = github.com/kislaykaushik/Jarvis_SCMAC.
+- Push blocked: stored GitHub credential invalid → user must re-authenticate, then: git push -u origin main
