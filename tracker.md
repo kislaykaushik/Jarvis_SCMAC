@@ -88,4 +88,4 @@ Goal: 360° customer digital twin + Agent 1 (Customer Intelligence: scores, 3-mo
 
 ## Git (2026-11-29)
 - Own repo initialised in Project_SCMAC (branch main), commit 8b66b17, remote origin = github.com/kislaykaushik/Jarvis_SCMAC.
-- Push blocked: stored GitHub credential invalid → user must re-authenticate, then: git push -u origin main
+- Pushed to origin/main on 2026-11-29 (user authenticated interactively).
