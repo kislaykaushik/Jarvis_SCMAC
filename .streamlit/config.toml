@@ -1,0 +1,8 @@
+# No [theme] keys on purpose: any theme option turns Streamlit into a single "Custom Theme" and removes the
+# built-in Light/Dark switch. The indigo accent is applied with CSS in ui/theme.py instead.
+
+[client]
+toolbarMode = "viewer"
+
+[server]
+headless = true

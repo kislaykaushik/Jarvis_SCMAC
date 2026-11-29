@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/bank.db
+data/feedback.csv
+.env
+data/llm_cache/
+data/*.db
+*.log

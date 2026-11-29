@@ -1,0 +1,259 @@
+{
+  "_comment": "Product catalogue. eligibility.all = hard rules (AND); eligibility.any = at least one must pass. signals add weight w to the 0-100 propensity score. Reason templates use {feature|fmt}, fmt in inr, pct, int, days, text.",
+  "products": [
+    {
+      "code": "PREMIUM_CC",
+      "name": "Premium Travel Credit Card",
+      "category": "Cards",
+      "description": "Premium card for high spenders: unlimited domestic and international lounge access, 5X rewards on travel and dining, 1.99% forex markup.",
+      "benefits": ["Unlimited lounge access", "5X reward points on travel and dining", "Low 1.99% forex markup", "Complimentary travel insurance up to ₹50L"],
+      "fees": "Joining/annual fee ₹10,000 + GST; waived on annual spend above ₹8L",
+      "next_step": "Offer a pre-approved limit; waive the first-year fee",
+      "base": 10,
+      "eligibility": {
+        "all": [
+          {"f": "age", "op": ">=", "v": 23},
+          {"f": "age", "op": "<=", "v": 65},
+          {"f": "monthly_income", "op": ">=", "v": 150000},
+          {"f": "cibil_score", "op": ">=", "v": 750},
+          {"f": "has_premium_card", "op": "==", "v": 0}
+        ]
+      },
+      "signals": [
+        {"f": "spend_travel", "op": ">=", "v": 15000, "w": 30, "reason": "Travel spend {spend_travel|inr}/month"},
+        {"f": "spend_dining", "op": ">=", "v": 8000, "w": 15, "reason": "Dining spend {spend_dining|inr}/month"},
+        {"f": "spend_shopping", "op": ">=", "v": 15000, "w": 10, "reason": "Shopping spend {spend_shopping|inr}/month"},
+        {"f": "amb_3m", "op": ">=", "v": 200000, "w": 15, "reason": "Average balance {amb_3m|inr} over 3 months"},
+        {"f": "spend_trend_travel_pct", "op": ">=", "v": 20, "w": 10, "reason": "Travel spend up {spend_trend_travel_pct|pct} vs prior 3 months"},
+        {"f": "has_credit_card", "op": "==", "v": 0, "w": 10, "reason": "Holds no credit card with the bank"},
+        {"f": "digital_engagement_score", "op": ">=", "v": 60, "w": 5, "reason": "Digitally active (engagement {digital_engagement_score|int}/100)"}
+      ]
+    },
+    {
+      "code": "STD_CC",
+      "name": "Rewards Credit Card",
+      "category": "Cards",
+      "description": "Lifetime-free everyday rewards card: 2% cashback on online spends, 1% elsewhere, fuel surcharge waiver.",
+      "benefits": ["Lifetime free", "2% cashback online, 1% offline", "Fuel surcharge waiver", "Builds credit history"],
+      "fees": "No joining or annual fee",
+      "next_step": "Offer an instant digital card with a starter limit",
+      "base": 10,
+      "eligibility": {
+        "all": [
+          {"f": "age", "op": ">=", "v": 21},
+          {"f": "age", "op": "<=", "v": 65},
+          {"f": "monthly_income", "op": ">=", "v": 25000},
+          {"f": "monthly_income", "op": "<", "v": 150000},
+          {"f": "cibil_score", "op": ">=", "v": 700},
+          {"f": "has_credit_card", "op": "==", "v": 0}
+        ]
+      },
+      "signals": [
+        {"f": "total_monthly_debit", "op": ">=", "v": 15000, "w": 15, "reason": "Spends {total_monthly_debit|inr}/month entirely on debit/UPI"},
+        {"f": "salary_credit_flag", "op": "==", "v": 1, "w": 20, "reason": "Regular salary credit of {salary_amount|inr}"},
+        {"f": "age", "op": "<=", "v": 30, "w": 15, "reason": "Age {age|int}: early career, ideal first card"},
+        {"f": "digital_engagement_score", "op": ">=", "v": 50, "w": 10, "reason": "Digitally active (engagement {digital_engagement_score|int}/100)"},
+        {"f": "spend_shopping", "op": ">=", "v": 3000, "w": 10, "reason": "Shopping spend {spend_shopping|inr}/month"}
+      ]
+    },
+    {
+      "code": "PERSONAL_LOAN",
+      "name": "Pre-approved Personal Loan",
+      "category": "Loans",
+      "description": "Unsecured loan up to ₹25L, tenure 12-60 months, instant disbursal for pre-approved salaried customers.",
+      "benefits": ["Instant disbursal", "No collateral", "Rates from 10.5% p.a.", "Flexible 1-5 year tenure"],
+      "fees": "Processing fee 1% of loan amount",
+      "next_step": "Share the pre-approved amount and EMI options",
+      "base": 5,
+      "eligibility": {
+        "all": [
+          {"f": "employer_type", "op": "==", "v": "salaried"},
+          {"f": "monthly_income", "op": ">=", "v": 30000},
+          {"f": "foir", "op": "<=", "v": 0.5},
+          {"f": "cibil_score", "op": ">=", "v": 700},
+          {"f": "has_personal_loan", "op": "==", "v": 0}
+        ]
+      },
+      "signals": [
+        {"f": "balance_trend_pct", "op": "<=", "v": -20, "w": 20, "reason": "Account balance down {balance_trend_pct|pct} in 3 months"},
+        {"f": "large_debit_flag", "op": "==", "v": 1, "w": 15, "reason": "Recent large one-off payment of {max_single_debit|inr}"},
+        {"f": "life_event", "op": "in", "v": ["marriage", "relocation"], "w": 25, "reason": "Recent life event: {life_event|text}"},
+        {"f": "spend_trend_pct", "op": ">=", "v": 25, "w": 10, "reason": "Total spend up {spend_trend_pct|pct} vs prior 3 months"},
+        {"f": "savings_rate", "op": "<=", "v": 0.05, "w": 15, "reason": "Savings rate only {savings_rate|pct} of monthly inflow"}
+      ]
+    },
+    {
+      "code": "HOME_LOAN",
+      "name": "Home Loan",
+      "category": "Loans",
+      "description": "Home loan up to 80% of property value, tenure up to 30 years, tax benefits under Sec 24(b) and 80C.",
+      "benefits": ["Rates from 8.4% p.a.", "Up to 30-year tenure", "Tax benefits on interest and principal", "Doorstep service"],
+      "fees": "Processing fee 0.5%, capped at ₹10,000",
+      "next_step": "Book an eligibility check and share an EMI comparison against current rent",
+      "base": 5,
+      "eligibility": {
+        "all": [
+          {"f": "age", "op": ">=", "v": 25},
+          {"f": "age", "op": "<=", "v": 55},
+          {"f": "monthly_income", "op": ">=", "v": 50000},
+          {"f": "cibil_score", "op": ">=", "v": 725},
+          {"f": "foir", "op": "<=", "v": 0.5},
+          {"f": "has_home_loan", "op": "==", "v": 0},
+          {"f": "property_owner", "op": "==", "v": 0}
+        ]
+      },
+      "signals": [
+        {"f": "spend_rent", "op": ">=", "v": 15000, "w": 30, "reason": "Paying rent of {spend_rent|inr}/month"},
+        {"f": "marital_status", "op": "==", "v": "married", "w": 10, "reason": "Married"},
+        {"f": "dependants", "op": ">=", "v": 1, "w": 10, "reason": "{dependants|int} dependant(s)"},
+        {"f": "days_to_td_maturity", "op": "<=", "v": 90, "w": 10, "reason": "TD of {td_maturing_amount|inr} matures in {days_to_td_maturity|days}, usable as down payment"},
+        {"f": "td_total", "op": ">=", "v": 500000, "w": 10, "reason": "Holds {td_total|inr} in term deposits"},
+        {"f": "tenure_years", "op": ">=", "v": 3, "w": 5, "reason": "{tenure_years|int}-year relationship with the bank"}
+      ]
+    },
+    {
+      "code": "CAR_LOAN",
+      "name": "Car Loan",
+      "category": "Loans",
+      "description": "New car loan up to 100% of on-road price, tenure up to 7 years, same-day sanction.",
+      "benefits": ["Up to 100% on-road funding", "Rates from 8.9% p.a.", "Same-day sanction", "Tie-ups with major dealers"],
+      "fees": "Processing fee ₹3,500",
+      "next_step": "Share a pre-sanctioned amount and dealer offers",
+      "base": 5,
+      "eligibility": {
+        "all": [
+          {"f": "age", "op": ">=", "v": 21},
+          {"f": "age", "op": "<=", "v": 60},
+          {"f": "monthly_income", "op": ">=", "v": 40000},
+          {"f": "cibil_score", "op": ">=", "v": 700},
+          {"f": "foir", "op": "<=", "v": 0.5},
+          {"f": "has_car_loan", "op": "==", "v": 0}
+        ]
+      },
+      "signals": [
+        {"f": "spend_fuel", "op": ">=", "v": 4000, "w": 20, "reason": "Fuel spend {spend_fuel|inr}/month"},
+        {"f": "salary_growth_pct", "op": ">=", "v": 15, "w": 25, "reason": "Salary credit up {salary_growth_pct|pct} recently"},
+        {"f": "life_event", "op": "in", "v": ["new_job", "child"], "w": 15, "reason": "Recent life event: {life_event|text}"},
+        {"f": "auto_intent_flag", "op": "==", "v": 1, "w": 30, "reason": "External signal: recent auto-purchase intent"}
+      ]
+    },
+    {
+      "code": "TD_RENEW",
+      "name": "Term Deposit Renewal / Top-up",
+      "category": "Deposits",
+      "description": "Renew a maturing deposit at a special rate (up to 7.5% p.a.; +0.5% for senior citizens), with an option to top up.",
+      "benefits": ["Up to 7.5% p.a.", "+0.5% for senior citizens", "Loan against deposit facility", "Auto-renewal"],
+      "fees": "None",
+      "next_step": "Call before maturity with the renewal rate and a top-up option",
+      "base": 5,
+      "eligibility": {
+        "all": [
+          {"f": "td_count", "op": ">=", "v": 1}
+        ]
+      },
+      "signals": [
+        {"f": "days_to_td_maturity", "op": "<=", "v": 30, "w": 45, "reason": "TD of {td_maturing_amount|inr} matures in {days_to_td_maturity|days}"},
+        {"f": "age", "op": ">=", "v": 60, "w": 15, "reason": "Senior citizen (age {age|int}): eligible for +0.5% rate"},
+        {"f": "risk_profile", "op": "==", "v": "conservative", "w": 15, "reason": "Conservative risk profile"},
+        {"f": "td_count", "op": ">=", "v": 2, "w": 5, "reason": "Holds {td_count|int} term deposits"}
+      ]
+    },
+    {
+      "code": "RD",
+      "name": "Recurring Deposit",
+      "category": "Deposits",
+      "description": "Monthly auto-debit savings plan from ₹500/month, 6-120 months, at term-deposit rates.",
+      "benefits": ["Start from ₹500/month", "TD-equivalent interest", "Auto-debit on salary day", "Builds an emergency buffer"],
+      "fees": "None",
+      "next_step": "Set up an RD auto-debited 2 days after salary credit",
+      "base": 10,
+      "eligibility": {
+        "all": [
+          {"f": "has_rd", "op": "==", "v": 0}
+        ]
+      },
+      "signals": [
+        {"f": "salary_credit_flag", "op": "==", "v": 1, "w": 10, "reason": "Regular salary credit of {salary_amount|inr}"},
+        {"f": "savings_rate", "op": "<=", "v": 0.10, "w": 15, "reason": "Savings rate only {savings_rate|pct} of monthly inflow"},
+        {"f": "foir", "op": ">=", "v": 0.5, "w": 15, "reason": "High debt burden (FOIR {foir|pct}): build a buffer before new credit"},
+        {"f": "monthly_income", "op": "<=", "v": 50000, "w": 10, "reason": "Monthly income {monthly_income|inr}"},
+        {"f": "risk_profile", "op": "==", "v": "conservative", "w": 5, "reason": "Conservative risk profile"}
+      ]
+    },
+    {
+      "code": "MF_SIP",
+      "name": "Mutual Fund SIP",
+      "category": "Investments",
+      "description": "Systematic investment plan in curated equity and hybrid funds from ₹1,000/month, fully digital.",
+      "benefits": ["Start from ₹1,000/month", "Curated fund baskets by risk profile", "Rupee-cost averaging", "Tax-saving ELSS option"],
+      "fees": "No entry load; fund expense ratios apply",
+      "next_step": "Show a risk-matched fund basket and start a SIP from idle balance",
+      "base": 5,
+      "eligibility": {
+        "all": [
+          {"f": "age", "op": ">=", "v": 21},
+          {"f": "age", "op": "<=", "v": 60},
+          {"f": "kyc_status", "op": "==", "v": "complete"},
+          {"f": "has_sip", "op": "==", "v": 0},
+          {"f": "risk_profile", "op": "in", "v": ["moderate", "aggressive"]}
+        ]
+      },
+      "signals": [
+        {"f": "idle_balance", "op": ">=", "v": 300000, "w": 35, "reason": "{idle_balance|inr} sitting idle in savings"},
+        {"f": "td_share", "op": ">=", "v": 0.6, "w": 15, "reason": "{td_share|pct} of savings in term deposits"},
+        {"f": "savings_rate", "op": ">=", "v": 0.25, "w": 15, "reason": "Saves {savings_rate|pct} of monthly inflow"},
+        {"f": "digital_engagement_score", "op": ">=", "v": 60, "w": 10, "reason": "Digitally active (engagement {digital_engagement_score|int}/100)"},
+        {"f": "age", "op": "<=", "v": 40, "w": 5, "reason": "Age {age|int}: long investment horizon"}
+      ]
+    },
+    {
+      "code": "HEALTH_INS",
+      "name": "Family Health & Term Insurance",
+      "category": "Insurance",
+      "description": "Family floater health cover up to ₹25L plus term life cover, bundled with a single premium.",
+      "benefits": ["Family floater up to ₹25L", "Term cover up to ₹1Cr", "Cashless at 10,000+ hospitals", "Tax benefit under Sec 80D"],
+      "fees": "Premium from ₹1,500/month depending on age and cover",
+      "next_step": "Share a family floater quote and a term cover illustration",
+      "base": 5,
+      "eligibility": {
+        "all": [
+          {"f": "age", "op": ">=", "v": 18},
+          {"f": "age", "op": "<=", "v": 65},
+          {"f": "has_insurance", "op": "==", "v": 0}
+        ]
+      },
+      "signals": [
+        {"f": "dependants", "op": ">=", "v": 1, "w": 20, "reason": "{dependants|int} dependant(s)"},
+        {"f": "life_event", "op": "in", "v": ["child", "marriage"], "w": 30, "reason": "Recent life event: {life_event|text}"},
+        {"f": "spend_insurance", "op": "==", "v": 0, "w": 15, "reason": "No insurance premium payments seen"},
+        {"f": "age", "op": ">=", "v": 35, "w": 10, "reason": "Age {age|int}: premiums rise with age"},
+        {"f": "monthly_income", "op": ">=", "v": 40000, "w": 5, "reason": "Monthly income {monthly_income|inr}"}
+      ]
+    },
+    {
+      "code": "WEALTH_UPGRADE",
+      "name": "Priority / Wealth Banking Upgrade",
+      "category": "Relationship",
+      "description": "Upgrade to priority banking: dedicated relationship manager, preferential rates, free premium card and wealth advisory.",
+      "benefits": ["Dedicated relationship manager", "Preferential loan and FX rates", "Free premium card variant", "Wealth advisory and portfolio reviews"],
+      "fees": "Free on maintaining ₹10L average quarterly balance or ₹25L total relationship",
+      "next_step": "Schedule an introduction with a wealth relationship manager",
+      "base": 20,
+      "eligibility": {
+        "all": [
+          {"f": "is_priority", "op": "==", "v": 0}
+        ],
+        "any": [
+          {"f": "amb_3m", "op": ">=", "v": 1000000},
+          {"f": "total_relationship_value", "op": ">=", "v": 2500000}
+        ]
+      },
+      "signals": [
+        {"f": "amb_3m", "op": ">=", "v": 1000000, "w": 30, "reason": "Average balance {amb_3m|inr} over 3 months"},
+        {"f": "total_relationship_value", "op": ">=", "v": 2500000, "w": 25, "reason": "Total relationship value {total_relationship_value|inr}"},
+        {"f": "product_count", "op": ">=", "v": 3, "w": 10, "reason": "Holds {product_count|int} products"},
+        {"f": "balance_trend_pct", "op": ">=", "v": 10, "w": 10, "reason": "Balance up {balance_trend_pct|pct} in 3 months"}
+      ]
+    }
+  ]
+}
