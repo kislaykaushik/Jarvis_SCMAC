@@ -89,3 +89,5 @@ Goal: 360° customer digital twin + Agent 1 (Customer Intelligence: scores, 3-mo
 ## Git (2026-11-29)
 - Own repo initialised in Project_SCMAC (branch main), commit 8b66b17, remote origin = github.com/kislaykaushik/Jarvis_SCMAC.
 - Pushed to origin/main on 2026-11-29 (user authenticated interactively).
+
+- 2026-12-02: added data/bank.zip (bank.db zipped, 44.5 MB; raw db 196 MB exceeds GitHub 100 MB limit, stays gitignored). README quick start has the unzip step.
