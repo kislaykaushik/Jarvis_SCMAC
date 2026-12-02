@@ -21,6 +21,7 @@ Plan document (earlier NBP phase): https://claude.ai/artifact/L5zPyffu9hmLMhvu3K
 ```powershell
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
+Expand-Archive data\bank.zip data                # ready-made database (196 MB unzipped), OR regenerate it:
 .venv\Scripts\python data\generate_data.py      # ~30 s: 5,000 customers, 1.8M txns, AUM, macro, churn labels
 .venv\Scripts\python -m pytest -q               # 22 tests, ~12 s
 $env:GEMINI_API_KEY = "<your key>"              # optional - enables the agents and AI pitches
@@ -215,7 +216,7 @@ engine/
   retriever.py scorer.py pipeline.py llm.py providers/   RAG product recommender (NBP)
   portfolio.py outreach.py formatting.py
 ui/   theme.py charts.py state.py pages/{home,customer,risk,scenario,leads,outreach,copilot}.py
-data/ generate_data.py products.json bank.db(generated)
+data/ generate_data.py products.json bank.zip (bank.db zipped) bank.db(unzipped/generated)
 tests/ test_jarvis.py test_personas.py test_llm_mock.py test_features.py
 assets/ JARVIS logos (light/dark/icon)
 tracker.md                 progress log, for resuming work
